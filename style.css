@@ -1,0 +1,498 @@
+/* ============================================================
+   0. pp
+   ============================================================ */
+.user-profile-sidebar p {
+    margin: 10px 0;
+    color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-profile-sidebar i {
+    color: #fca311;
+    width: 20px;
+}
+
+/* Responsive : sur mobile, le profil passe au dessus */
+@media (max-width: 768px) {
+    aside {
+        border-right: none !important;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        padding-right: 0 !important;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+}
+
+
+
+
+/* ============================================================
+   1. STYLES GÉNÉRAUX & LOGIN (MAQUETTE LIONS)
+   ============================================================ */
+   body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Page login uniquement */
+.login-body {
+    background-image: url('lion_acc.jpg') !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-glass-container {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    padding: 40px;
+    width: 350px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid #4a6741;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.login-glass-container h1 {
+    color: #fca311;
+    font-size: 42px;
+    margin-bottom: 30px;
+}
+
+.login-input {
+    width: 100%;
+    padding: 15px 15px 15px 50px;
+    border: none;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 50px;
+    background-color: #fca311;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ============================================================
+   2. STRUCTURE DASHBOARD (SIDEBAR + CONTENT)
+   ============================================================ */
+/* --- Style spécifique au Dashboard --- */
+.dashboard-body {
+    background-image: url('images/recherche.PNG'); /* Même image que pour la recherche */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+}
+
+/* Container principal transparent */
+.dashboard-container {
+    background: rgba(0, 0, 0, 0.4); 
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 1100px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Cartes de statistiques transparentes */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-card h3 { color: #fca311; margin-top: 0; }
+.stat-card p { font-size: 2em; font-weight: bold; margin: 10px 0 0 0; }
+
+/* Tableau de bord invisible */
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+    border: none;
+}
+
+.dashboard-table th {
+    color: #fca311;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    padding: 15px;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.dashboard-table td {
+    padding: 15px;
+    border: none;
+    background: transparent;
+    color: white;
+}
+
+.dashboard-table tr:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Boutons d'action */
+.btn-action {
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.btn-edit { color: #fca311; }
+.btn-delete { color: #ff4d4d; }
+
+/* ============================================================
+   3. TABLEAUX ET STATISTIQUES
+   ============================================================ */
+.stats-grid {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    flex: 1;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #4a6741;
+    display: block;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #4a6741;
+    color: white;
+}
+
+.btn-delete {
+    color: #e74c3c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+
+
+/* ============================================================
+   4. liste
+   ============================================================ */
+
+/* Style pour la page Liste du Personnel - Design Invisible / Épuré */
+.liste-body {
+    background-image: url('images/liste_perso.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: white; /* Texte en blanc pour contrer le fond sombre */
+}
+
+.main-container {
+    background: rgba(0, 0, 0, 0.3); /* Très léger voile noir pour la lisibilité */
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 1000px;
+    backdrop-filter: blur(5px); /* Floute légèrement l'image derrière le texte */
+}
+
+h1 {
+    text-align: center;
+    text-transform: uppercase;
+    color: #fca311; /* Jaune/Orange pour le titre */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Rendre le tableau invisible */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent; /* Supprime le fond du tableau */
+    border: none;            /* Supprime les bordures */
+}
+
+th {
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2); /* Juste une ligne fine sous l'entête */
+    color: #fca311;
+    padding: 15px;
+    text-align: left;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+td {
+    padding: 15px;
+    border: none; /* Pas de lignes entre les lignes */
+    background: transparent;
+    color: white;
+    font-weight: 500;
+}
+
+/* Optionnel : Une légère surbrillance au survol d'une ligne */
+tr:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transition: 0.3s;
+}
+
+/* Style des photos de profil */
+.main-container img {
+    border: 2px solid #fca311;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+
+/* ============================================================
+   4. recherche new
+   ============================================================ */
+
+
+
+/* --- Style spécifique à la page Recherche --- */
+.recherche-body {
+    background-image: url('images/recherche.PNG');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+}
+
+/* On réutilise le container transparent */
+.recherche-container {
+    background: rgba(0, 0, 0, 0.5); /* Voile un peu plus sombre pour voir le texte blanc */
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 1000px;
+    backdrop-filter: blur(8px); /* Effet de flou sur l'image de fond */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* Tableau invisible pour la recherche */
+.recherche-container table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+    border: none;
+    margin-top: 20px;
+}
+
+.recherche-container th {
+    color: #fca311; /* Orange Zoo */
+    border-bottom: 2px solid rgba(255,255,255,0.2);
+    padding: 12px;
+    text-align: left;
+}
+
+.recherche-container td {
+    padding: 12px;
+    border: none;
+    color: white;
+}
+
+.recherche-container tr:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Style de la barre de recherche */
+.search-form-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.search-input-custom {
+    flex: 1;
+    padding: 12px;
+    border-radius: 5px;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.btn-search-custom {
+    background: #fca311;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+
+/* ============================================================
+   4. formulaire new
+   ============================================================ */
+
+/* --- Style pour la page Formulaire Animal --- */
+.form-animal-body {
+    background-image: url('images/recherche.PNG'); /* Utilisation de la même image que recherche */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+}
+
+.form-glass-container {
+    background: rgba(0, 0, 0, 0.4); /* Fond sombre semi-transparent */
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 600px;
+    backdrop-filter: blur(10px); /* Effet de flou artistique */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+.form-glass-container h1 {
+    color: #fca311;
+    text-align: center;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+/* Rendre les champs de saisie élégants et transparents */
+.form-glass-container label {
+    color: #fca311;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.form-glass-container input, 
+.form-glass-container select, 
+.form-glass-container textarea {
+    background: rgba(255, 255, 255, 0.9); /* Fond blanc presque opaque pour lire facilement */
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Bouton d'enregistrement style "Zoo" */
+.btn-submit-zoo {
+    background: #4a6741; /* Vert forêt */
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-submit-zoo:hover {
+    background: #fca311; /* Change en orange au survol */
+}
+
+.back-link-zoo {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: white;
+    text-decoration: none;
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+.back-link-zoo:hover {
+    text-decoration: underline;
+    opacity: 1;
+}
+
+
+
+
+
+
+
+/* ============================================================
+   5. modif anim
+   ============================================================ */
+
+
+
+/* Fond pour la modification d'un animal */
+.modifier-animal-body {
+    background-image: url('images/recherche.PNG'); /* Même fond que la recherche */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* On s'assure que le container de formulaire est bien lisible */
+.form-glass-container {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
